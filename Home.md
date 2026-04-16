@@ -85,5 +85,7 @@ graph TD;
     
     I[Differential expression analysis]-.->|DESeq2|DISCUSSION;
 ```
-<img width="382" height="396" alt="immagine" src="https://github.com/user-attachments/assets/8d633927-e5ff-4568-a5ad-95059009f77f" />
+Data organization
+<img width="289" height="389" alt="immagine" src="https://github.com/user-attachments/assets/54d04d18-b4db-40e1-bb90-9ccb7020c1a0" />
+
 
