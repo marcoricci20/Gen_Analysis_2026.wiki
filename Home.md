@@ -11,7 +11,34 @@ DATASET
 The sample used in this study are three biological replicate of moss as control and three samples stressed for 12 hours at 42 C°. The chromosome 3 of N. japonicum  will be assembled using Nanopore long reads, which will be polished with Illumina short reads. Differential expression analysis will involve mapping Illumina-derived RNA reads from both control and 42 C° treted samples.
 
 METHODS
-The Nanopore long reads from the chromosome 3 of  Niphotrichum japonicum will be assembled with Flye. this process will take around 48 hours then this is our first bottleneck. Contemporarilly I'll perform the quality check of the 2 rans of genomic short reads and 12 transcriptomic short reads 6 from stressed moss 12 hours at 42 C°  hand 6 used as control. Both sequenced with Illumina. The quality check will be carried out with fastQC then if needed I will trim the reads with trimmomatic. After a post trimming quality check. I will proceed with the denovo nanopore assembly polshing with Pilon. This is our second time bottleneck. This procedure will'allow the correction of the error derived by the technology of nanopores. Since we have a high amount of clean DNA short reads will be possible to map multiple times the short reads above all the assembly. The low error rate of illumina sequencing technilogy allows to improve the quality of the assembly. The polished assembly will furtherly be soft masked with Repeatmasker in order to focus in the non repetitive portion of the genome. HiSat2 is the tool that will be used to map the RNA short reads to the soft masked assembly in order to perform the structural gene annotation with BRAKER2. The functional annotation will be done with eggNOGmapper. With BUSCO and QUAST I'll asses the quality evaluation of the assembly then I will proceed with the final step. Using the RNA reads from the transcriptomic samples the comparison of gene expression will be done trough HTseq feature count in UPPMAX and the statistical analysis in local with the R package DESeq2.      
+The Nanopore long reads from the chromosome 3 of  Niphotrichum japonicum will be assembled with Flye. this process will take around 48 hours then this is our first bottleneck. Contemporarilly I'll perform the quality check of the 2 rans of genomic short reads and 12 transcriptomic short reads 6 from stressed moss 12 hours at 42 C°  hand 6 used as control. Both sequenced with Illumina. The quality check will be carried out with fastQC then if needed I will trim the reads with trimmomatic. After a post trimming quality check. I will proceed with the denovo nanopore assembly polshing with Pilon. This is our second time bottleneck. This procedure will'allow the correction of the error derived by the technology of nanopores. Since we have a high amount of clean DNA short reads will be possible to map multiple times the short reads above all the assembly. The low error rate of illumina sequencing technilogy allows to improve the quality of the assembly. The polished assembly will furtherly be soft masked with Repeatmasker in order to focus in the non repetitive portion of the genome. HiSat2 is the tool that will be used to map the RNA short reads to the soft masked assembly in order to perform the structural gene annotation with BRAKER2. The functional annotation will be done with eggNOGmapper. With BUSCO and QUAST I'll asses the quality evaluation of the assembly then I will proceed with the final step. Using the RNA reads from the transcriptomic samples the comparison of gene expression will be done trough HTseq feature count in UPPMAX and the statistical analysis in local with the R package DESeq2. 
+
+RESULTS AND DISCUSSION
+The fastqc quality check showed a good quality for Illumina RNA short reads and a slightly lower quality in the DNA short reads, no adapters are detected in the dataset. I improved the DNA reads quality trimming both leading and trailing ends with a phread lower than 30 with a sliding window of 10 bps. All reads lower than 50 bps after trimming where eliminated. Nanopore long reads where assembled with Flye and polished with the trimmed illumina DNA reads through PILON. The polished assembly was analyzed trough RepeatModeler adding the -LTRStruct option in order to detect the Long Terminal Repeats that are not present in the repets database. RepeatModeler produced a libraries of consensus sequences for all repeat  subfamilies detected. Repeatmasker performed  
+the soft masking of the assembly and provided the file 1_polishing.fasta.out with the complete list of repeats. I then proceeded with the quality check of the assembly. The structural features where evaluated with Quast. The assembly of chromosome 3 was in total 18.629.302 bps is quite similar to the size obtained by Zhou et al. The N50 minimum contig is 808.580 bps and L50 shows 7 biggest contigs covering 50% of the assembly. On the whole I thought the assembly obtained was not eccessively fragmented. I thed proceeded with the BUSCO quality assesment. The dataset of core genes that I chose was the whole viridiplantae kingdom. 43 complete genes out of 425 where detected. 36 genes in single copy and 7 as duplicated. I calculated the percentage of genome occupied by the chromosome 3. I divided the total genome size provided by Zhou et al. by the size of my assembly. trough the following calculation: 191.61/18.262430 = 9.53. If we start from the prediction that gene density is homgeneous trough the The percentage of 9.53
+
+
+
+C:10.1%[S:8.5%,D:1.6%]	
+
+       
+ 	C:10.1%[S:8.5%,D:1.6%],F:0.2%,M:89.6%,n:425,E:2.3%	   
+	43	Complete BUSCOs (C)	(of which 1 contain internal stop codons)		   
+	36	Complete and single-copy BUSCOs (S)	   
+	7	Complete and duplicated BUSCOs (D)	   
+	1	Fragmented BUSCOs (F)			   
+	381	Missing BUSCOs (M)			   
+	425	Total BUSCO groups searched
+
+  
+  
+Genome assembly quality
+BUSCO 8 to 10% of viridiplantae genes.
+Repeats
+Feature Count
+PCA
+
+     
 
      
  
@@ -29,7 +56,7 @@ The Nanopore long reads from the chromosome 3 of  Niphotrichum japonicum will be
  |18/4                                |    1          |  repeat the HiSat2 with sample 2 and 3 20 C° and 1,2,3 40                          |
  |20/4                                |    35          |   Gene structure annotation  with Braker |
  |22/4                                |   20     | Gene functional annotation|
- |24/4                              |     12         |    feature coun    |
+ |24/4                              |     12         |    feature count    |
  |27/4                               |     variable         |  DeSeq2                      |
  |7/05                               |              |    Analysis conclusion                         |
  |11/5                               |              |   wiki                          |
